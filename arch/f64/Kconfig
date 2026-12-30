@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# F64 architecture configuration.
+#
+# SKELETON ONLY (30 Dec 2026): this file exists so ARCH=f64 has a
+# Kconfig entry point modelled on arch/riscv. There is no working
+# kernel code behind it yet -- no entry code, no trap handling, no
+# MMU code, no drivers. Do not select ARCH_HAS_*/ARCH_SUPPORTS_*
+# symbols here until the corresponding implementation exists and
+# is tested; a select is a claim, not a wish. See
+# LINUX-PORT-PLAN.md at the top of this tree for the file list
+# and the gates each stage must pass.
+#
+
+config 64BIT
+	def_bool y
+
+config F64
+	def_bool y
+	help
+	  F64 is a 64-bit little-endian architecture (Jeff Davies'
+	  F64 core; see F64-PLAN.md). This symbol is set automatically
+	  when building with ARCH=f64. The port is a skeleton: it does
+	  not build a bootable kernel yet.
+
+config MMU
+	bool "MMU-based Paged Memory Management Support"
+	default y
+	help
+	  Enable if the F64 core provides paged virtual memory
+	  (ptbr-based page tables). Linux on F64 hardware is gated
+	  on DDR bring-up; the 64 KiB BRAM Tang bitstream cannot
+	  hold a Linux kernel. Say Y for the emulator/DDR target.
+	  A nommu variant is a later, separate decision.
+
+# TODO(port): as each subsystem lands and is tested, add its
+# select here in the same commit, e.g.:
+#   select ARCH_HAS_SYSCALL_WRAPPER   (kernel/entry-common.c)
+#   select GENERIC_CLOCKEVENTS       (timer driver, direct, no SBI)
+#   select OF / OF_EARLY_FLATTREE    (device tree boot)
+#   select IRQ_DOMAIN                (PLIC-direct irqchip)
+#   select ARCH_SUPPORTS_DEBUG_PAGEALLOC (mm/ fault handling)
+# None are selected yet because none are implemented yet.

@@ -1,0 +1,12 @@
+# F64 defconfig -- SKELETON ONLY (30 Dec 2026).
+# Intentionally near-empty: a defconfig that enables subsystems
+# with no arch implementation would be a false claim. Grow this
+# file in the same commits that land and test each subsystem
+# (see LINUX-PORT-PLAN.md gates). Target end state for the first
+# bootable config: single hart, MMU on, device tree, PLIC-direct
+# interrupts, direct timer (no SBI), early UART console,
+# initramfs to a shell in the emulator before any hardware.
+CONFIG_64BIT=y
+CONFIG_F64=y
+CONFIG_MMU=y
+# CONFIG_SMP is not set
